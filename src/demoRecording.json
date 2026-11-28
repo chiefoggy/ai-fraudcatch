@@ -1,0 +1,34 @@
+{
+  "provider": "ElevenLabs (Kai, Singapore English)",
+  "audioPath": "singapore-mas-8dfe8f2ca65b.mp3",
+  "cues": [
+    {
+      "at": 10.008,
+      "id": "demo-authority",
+      "tactic": "AUTHORITY_SPOOFING",
+      "risk_score": 8,
+      "suggested_counter": "Verify independently first"
+    },
+    {
+      "at": 18.716,
+      "id": "demo-fear",
+      "tactic": "FEAR_MONGERING",
+      "risk_score": 9,
+      "suggested_counter": "Pause and verify"
+    },
+    {
+      "at": 34.551,
+      "id": "demo-isolation",
+      "tactic": "ISOLATION",
+      "risk_score": 9,
+      "suggested_counter": "Contact someone trusted"
+    },
+    {
+      "at": 46.556,
+      "id": "demo-urgency",
+      "tactic": "FALSE_URGENCY",
+      "risk_score": 10,
+      "suggested_counter": "Hang up immediately"
+    }
+  ]
+}

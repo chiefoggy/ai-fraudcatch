@@ -1,0 +1,27 @@
+{
+  "provider": "Microsoft Azure Speech (zh-CN-XiaoxiaoNeural)",
+  "audioPath": "singapore-police-mandarin.mp3",
+  "cues": [
+    {
+      "at": 3.2,
+      "id": "mandarin-authority",
+      "tactic": "AUTHORITY_SPOOFING",
+      "risk_score": 8,
+      "suggested_counter": "Verify independently first"
+    },
+    {
+      "at": 15.15,
+      "id": "mandarin-urgency",
+      "tactic": "FALSE_URGENCY",
+      "risk_score": 9,
+      "suggested_counter": "Pause and verify"
+    },
+    {
+      "at": 23.2,
+      "id": "mandarin-fear",
+      "tactic": "FEAR_MONGERING",
+      "risk_score": 10,
+      "suggested_counter": "Hang up immediately"
+    }
+  ]
+}

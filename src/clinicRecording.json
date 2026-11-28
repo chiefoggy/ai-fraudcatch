@@ -1,0 +1,30 @@
+{
+  "provider": "Microsoft Azure Speech (en-SG-LunaNeural)",
+  "audioPath": "singapore-clinic-luna.mp3",
+  "cues": [
+    {
+      "at": 5.72,
+      "id": "clinic-purpose",
+      "title": "Purpose stated",
+      "detail": "The caller says it is a Friday appointment reminder."
+    },
+    {
+      "at": 15.1,
+      "id": "clinic-callback",
+      "title": "Independent callback offered",
+      "detail": "The caller points to the number on the clinic website."
+    },
+    {
+      "at": 18.74,
+      "id": "clinic-details",
+      "title": "Personal details can wait",
+      "detail": "The caller says there is no need to give details over the phone."
+    },
+    {
+      "at": 24.12,
+      "id": "clinic-no-rush",
+      "title": "No pressure to act immediately",
+      "detail": "The caller says you can confirm on a callback and there is no rush."
+    }
+  ]
+}
