@@ -5,3 +5,6 @@ dist
 .git
 .vercel
 .pnpm-store/
+
+submission-video/
+media/Fraud-Catch-Live-demo.mp4

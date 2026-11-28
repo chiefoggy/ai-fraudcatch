@@ -6,3 +6,5 @@ dist/
 .vercel/
 .pnpm-store/
 .vercel
+
+/submission-video/

@@ -88,8 +88,8 @@ export default function ScamCoachView() {
                   {status === 'paused' ? <><Play size={15}/> Resume</> : <><Pause size={15}/> Pause</>}
                 </button>
               )}
-              <button className="button primary-button" onClick={active ? stop : () => start('mic')}>
-                {active ? <><Square size={15} /> End session</> : <><Mic size={17} /> Start listening</>}
+              <button className="button primary-button" disabled={!active && configured !== true} onClick={active ? stop : () => start('mic')}>
+                {active ? <><Square size={15} /> End session</> : <><Mic size={17} /> {configured === null ? 'Checking live service' : configured ? 'Start listening' : 'Live listening unavailable'}</>}
               </button>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function ScamCoachView() {
         </section>
         {error && <p className="error-banner" role="alert"><CircleAlert size={17} />{error}</p>}
         <div className="session-note">
-          <p><LockKeyhole size={14} /> Live sessions send captured audio to OpenAI.</p>
+          <p><LockKeyhole size={14} /> {configured === false ? 'Recorded demos are available while the live service is offline.' : 'Live sessions send captured audio to OpenAI.'}</p>
           {configured && !active && <button onClick={() => start('live-demo', selectedDemo)}>Analyze sample with OpenAI <ChevronRight size={15} /></button>}
         </div>
 

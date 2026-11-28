@@ -4,6 +4,8 @@ A React 18 dashboard for observing a speakerphone call through a browser
 microphone. It displays suspected social-engineering tactics and short suggested
 actions. Audio plays only when you run one of the prerecorded demos.
 
+[Watch the narrated submission demo](media/Fraud-Catch-Live-demo.mp4). The recording shows the English and Mandarin impersonation calls, the clinic reminder, and the earlier English police scenario.
+
 ## Run locally
 
 Use Node.js 22.13 or newer and pnpm 11.

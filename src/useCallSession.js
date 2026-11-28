@@ -37,7 +37,7 @@ function openRelay(run, onEvent, onFailure) {
           onEvent(event)
       }
     }
-    socket.onerror = () => fail('Could not connect to the local Realtime server.')
+    socket.onerror = () => fail('The live service could not connect. Try starting the session again.')
     socket.onclose = () => fail('The listening session disconnected. Start a new session to resume.')
   })
 }
@@ -59,15 +59,30 @@ export default function useCallSession() {
   const [error, setError] = useState('')
   const [progress, setProgress] = useState(0)
   const [feedEntries, setFeedEntries] = useState([])
-  const [configured, setConfigured] = useState(false)
+  const [configured, setConfigured] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch('/api/realtime/status', { signal: controller.signal })
-      .then((response) => response.json())
-      .then(({ configured }) => setConfigured(configured === true))
-      .catch(() => {})
+    let pending = false
+    async function checkAvailability() {
+      if (pending) return
+      pending = true
+      try {
+        const response = await fetch('/api/realtime/status', { signal: controller.signal, cache: 'no-store' })
+        const available = response.ok && (await response.json()).configured === true
+        if (!controller.signal.aborted) setConfigured(available)
+      } catch {
+        if (!controller.signal.aborted) setConfigured(false)
+      } finally {
+        pending = false
+      }
+    }
+    void checkAvailability()
+    window.addEventListener('focus', checkAvailability)
+    const interval = setInterval(checkAvailability, 30000)
     return () => {
+      clearInterval(interval)
+      window.removeEventListener('focus', checkAvailability)
       controller.abort()
       release(active.current)
       active.current = null
@@ -91,7 +106,7 @@ export default function useCallSession() {
   }
 
   async function start(nextMode, demo) {
-    if (active.current) return
+    if (active.current || (nextMode !== 'demo' && !configured)) return
     const run = { abort: new AbortController(), entryIds: new Set() }
     const sampleUrl = demo && `${import.meta.env.BASE_URL}${demo.audioPath}`
     active.current = run
@@ -122,7 +137,6 @@ export default function useCallSession() {
         return
       }
 
-      if (!configured) throw new Error('Set OPENAI_API_KEY on the local server to use live listening, or play the sample demo.')
       if (nextMode === 'mic' && !navigator.mediaDevices?.getUserMedia) {
         throw new Error('Microphone capture requires localhost or a secure HTTPS connection.')
       }

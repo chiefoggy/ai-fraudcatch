@@ -57,7 +57,7 @@ function report(socket, message) {
 function connect(client, apiKey, model) {
   client.on('error', () => client.terminate())
   if (!apiKey) {
-    report(client, 'Live listening requires an OpenAI API key on the local server. The sample demo is available.')
+    report(client, 'The live service is temporarily unavailable. Please try again later.')
     return
   }
 
@@ -97,7 +97,7 @@ function connect(client, apiKey, model) {
       })
     }
     if (event.type === 'error' || (event.type === 'response.done' && event.response?.status === 'failed')) {
-      report(client, 'OpenAI could not analyze the audio. Check the configured model, API key, and quota.')
+      report(client, 'OpenAI could not analyze this session. Please try again later.')
       return
     }
     if (event.type === 'input_audio_buffer.committed') {
@@ -115,7 +115,7 @@ function connect(client, apiKey, model) {
       finishSample()
     }
   })
-  upstream.on('error', () => report(client, 'Could not connect to OpenAI. Check the server connection and API credentials.'))
+  upstream.on('error', () => report(client, 'The live service could not reach OpenAI. Please try again later.'))
   upstream.on('close', () => report(client, 'The OpenAI connection ended. Start a new session to resume.'))
 
   client.on('message', (frame, binary) => {
